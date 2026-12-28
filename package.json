@@ -1,0 +1,31 @@
+{
+  "name": "life-dua-skill",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Life Dua — Alexa skill that plays daily duas",
+  "repository": "https://github.com/alateefah/life-dua-skill.git",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "build": "node scripts/build-lambda.mjs",
+    "model": "tsx scripts/write-interaction-model.ts",
+    "format": "prettier --write src test scripts"
+  },
+  "dependencies": {
+    "ask-sdk-core": "^2.14.0",
+    "ask-sdk-model": "^1.86.0"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.3",
+    "ts-jest": "^29.4.16",
+    "tsx": "^4.23.16",
+    "typescript": "^6"
+  }
+}

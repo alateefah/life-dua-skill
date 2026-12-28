@@ -1,0 +1,164 @@
+{
+  "interactionModel": {
+    "languageModel": {
+      "invocationName": "life dua",
+      "intents": [
+        {
+          "name": "PlayDuaIntent",
+          "slots": [
+            {
+              "name": "dua",
+              "type": "DUA"
+            }
+          ],
+          "samples": [
+            "play {dua}",
+            "start {dua}",
+            "recite {dua}",
+            "play the {dua}"
+          ]
+        },
+        {
+          "name": "DuaOnlyIntent",
+          "slots": [
+            {
+              "name": "dua",
+              "type": "DUA"
+            }
+          ],
+          "samples": [
+            "{dua}"
+          ]
+        },
+        {
+          "name": "AMAZON.CancelIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.HelpIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StopIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.FallbackIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NavigateHomeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PauseIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ResumeIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.StartOverIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.RepeatIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.NextIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.PreviousIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.LoopOffIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOnIntent",
+          "samples": []
+        },
+        {
+          "name": "AMAZON.ShuffleOffIntent",
+          "samples": []
+        }
+      ],
+      "types": [
+        {
+          "name": "DUA",
+          "values": [
+            {
+              "id": "morning-omar-hisham",
+              "name": {
+                "value": "morning dua",
+                "synonyms": [
+                  "muslim morning prayer",
+                  "morning adhkar"
+                ]
+              }
+            },
+            {
+              "id": "morning-mufti-menk",
+              "name": {
+                "value": "mufti menk morning dua",
+                "synonyms": [
+                  "morning dua by mufti menk",
+                  "mufti menk morning adhkar"
+                ]
+              }
+            },
+            {
+              "id": "evening-omar-hisham",
+              "name": {
+                "value": "evening dua",
+                "synonyms": [
+                  "muslim evening prayer",
+                  "evening adhkar"
+                ]
+              }
+            },
+            {
+              "id": "evening-mufti-menk",
+              "name": {
+                "value": "mufti menk evening dua",
+                "synonyms": [
+                  "evening dua by mufti menk",
+                  "mufti menk evening adhkar"
+                ]
+              }
+            },
+            {
+              "id": "ad-duha",
+              "name": {
+                "value": "suratul duha",
+                "synonyms": [
+                  "ad duha",
+                  "duha"
+                ]
+              }
+            },
+            {
+              "id": "nasfat",
+              "name": {
+                "value": "nasfat prayer",
+                "synonyms": [
+                  "nasfat",
+                  "nasfat audio",
+                  "nasfat prayer book"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
