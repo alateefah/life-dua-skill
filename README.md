@@ -2,6 +2,8 @@
 
 **Life Dua** is a simple Alexa skill that lets you play **Morning** and **Evening Duas** by Omar Hisham and Mufti Menk. It uses high-quality audio and can be integrated into your daily Alexa routines.
 
+> **Changing the skill? Read [MAINTENANCE.md](MAINTENANCE.md) first.** Never edit the Code tab in the Alexa console; it is not connected.
+
 ---
 
 ## 🗣️ Commands
