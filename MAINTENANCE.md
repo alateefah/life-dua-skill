@@ -58,6 +58,13 @@ Always start with: `git checkout main && git pull && git checkout -b <short-name
    certification. (Icons are not changed by the push; change those in the console's Distribution tab.)
 3. Keep `docs/index.html` (the public instructions page) in line with the listing.
 
+### The public instructions page (`docs/index.html`)
+
+The GitHub Pages site lives in this repo, in `docs/`. It goes live when a pull request touching it is
+merged to `main` (no certification, no Deploy workflow involved). Update it whenever users should know
+about a change: a new dua and its phrase, a renamed command, or anything in the store listing (B and C).
+Check it still matches what Alexa actually answers to.
+
 ### D. Roll back a bad code deploy
 
 GitHub → Actions → **Deploy** → **Run workflow** → enter the version number to go back to (the
