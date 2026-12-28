@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+.ask/
+build/
+coverage/
+infra/**/.terraform/
+*.tfstate*
+infra/skill/private.auto.tfvars
+infra/bootstrap/backend_override.tf
+infra/.cache/
+infra/.tflint.d/
+*.zip
+!infra/skill/tests/fixtures/lambda.zip

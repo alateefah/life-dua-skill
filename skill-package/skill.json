@@ -1,0 +1,141 @@
+{
+  "manifest": {
+    "publishingInformation": {
+      "locales": {
+        "en-US": {
+          "summary": "Daily muslim duas",
+          "examplePhrases": [
+            "Alexa, open life dua",
+            "Alexa, ask life dua to play morning dua",
+            "Alexa, ask life dua to play evening dua"
+          ],
+          "keywords": [
+            "Muslim",
+            "daily",
+            "prayers"
+          ],
+          "name": "Life Dua",
+          "description": "Life Dua is a simple, voice-activated Alexa skill that helps you listen to beautifully recited Duas. Whether you’re starting your day or winding down in the evening, Life Dua makes it easy to stay spiritually connected with just a voice command.\n\nYou can:\n\nLaunch the skill directly by saying:\n“Alexa, open Life Dua”\n\nAsk for a specific recitation:\n“Alexa, ask Life Dua to play morning dua”\n“Alexa, ask Life Dua to play evening dua”\n“Alexa, ask Life Dua to play suratul duha”\n“Alexa, ask Life Dua to play nasfat audio”\n“Alexa, ask Life Dua to play Mufti Menk morning dua”\n“Alexa, ask Life Dua to play Mufti Menk evening dua”\n\nPause and resume audio (resume continues where you stopped)\n\nThis skill is a great fit for routines. You can add it to your daily Alexa schedule, for example:\n“Every day at 7am, play morning dua”\n\nLearn more or request new features on the landing page:\n👉 https://alateefah.github.io/life-dua-skill/",
+          "smallIconUri": "file://assets/images/en-US_smallIconUri.png",
+          "largeIconUri": "file://assets/images/en-US_largeIconUri.png"
+        },
+        "en-CA": {
+          "summary": "Daily muslim duas",
+          "examplePhrases": [
+            "Alexa, open life dua",
+            "Alexa, ask life dua to play morning dua",
+            "Alexa, ask life dua to play evening dua"
+          ],
+          "keywords": [
+            "Muslim",
+            "daily",
+            "prayers"
+          ],
+          "name": "Life Dua",
+          "description": "Life Dua is a simple, voice-activated Alexa skill that helps you listen to beautifully recited Duas. Whether you’re starting your day or winding down in the evening, Life Dua makes it easy to stay spiritually connected with just a voice command.\n\nYou can:\n\nLaunch the skill directly by saying:\n“Alexa, open Life Dua”\n\nAsk for a specific recitation:\n“Alexa, ask Life Dua to play morning dua”\n“Alexa, ask Life Dua to play evening dua”\n“Alexa, ask Life Dua to play suratul duha”\n“Alexa, ask Life Dua to play nasfat audio”\n“Alexa, ask Life Dua to play Mufti Menk morning dua”\n“Alexa, ask Life Dua to play Mufti Menk evening dua”\n\nPause and resume audio (resume continues where you stopped)\n\nThis skill is a great fit for routines. You can add it to your daily Alexa schedule, for example:\n“Every day at 7am, play morning dua”\n\nLearn more or request new features on the landing page:\n👉 https://alateefah.github.io/life-dua-skill/",
+          "smallIconUri": "file://assets/images/en-CA_smallIconUri.png",
+          "largeIconUri": "file://assets/images/en-CA_largeIconUri.png"
+        },
+        "en-IN": {
+          "summary": "Daily muslim duas",
+          "examplePhrases": [
+            "Alexa, open life dua",
+            "Alexa, ask life dua to play morning dua",
+            "Alexa, ask life dua to play evening dua"
+          ],
+          "keywords": [
+            "Muslim",
+            "daily",
+            "prayers"
+          ],
+          "name": "Life Dua",
+          "description": "Life Dua is a simple, voice-activated Alexa skill that helps you listen to beautifully recited Duas. Whether you’re starting your day or winding down in the evening, Life Dua makes it easy to stay spiritually connected with just a voice command.\n\nYou can:\n\nLaunch the skill directly by saying:\n“Alexa, open Life Dua”\n\nAsk for a specific recitation:\n“Alexa, ask Life Dua to play morning dua”\n“Alexa, ask Life Dua to play evening dua”\n“Alexa, ask Life Dua to play suratul duha”\n“Alexa, ask Life Dua to play nasfat audio”\n“Alexa, ask Life Dua to play Mufti Menk morning dua”\n“Alexa, ask Life Dua to play Mufti Menk evening dua”\n\nPause and resume audio (resume continues where you stopped)\n\nThis skill is a great fit for routines. You can add it to your daily Alexa schedule, for example:\n“Every day at 7am, play morning dua”\n\nLearn more or request new features on the landing page:\n👉 https://alateefah.github.io/life-dua-skill/",
+          "smallIconUri": "file://assets/images/en-IN_smallIconUri.png",
+          "largeIconUri": "file://assets/images/en-IN_largeIconUri.png"
+        },
+        "en-AU": {
+          "summary": "Daily muslim duas",
+          "examplePhrases": [
+            "Alexa, open life dua",
+            "Alexa, ask life dua to play morning dua",
+            "Alexa, ask life dua to play evening dua"
+          ],
+          "keywords": [
+            "Muslim",
+            "daily",
+            "prayers"
+          ],
+          "name": "Life Dua",
+          "description": "Life Dua is a simple, voice-activated Alexa skill that helps you listen to beautifully recited Duas. Whether you’re starting your day or winding down in the evening, Life Dua makes it easy to stay spiritually connected with just a voice command.\n\nYou can:\n\nLaunch the skill directly by saying:\n“Alexa, open Life Dua”\n\nAsk for a specific recitation:\n“Alexa, ask Life Dua to play morning dua”\n“Alexa, ask Life Dua to play evening dua”\n“Alexa, ask Life Dua to play suratul duha”\n“Alexa, ask Life Dua to play nasfat audio”\n“Alexa, ask Life Dua to play Mufti Menk morning dua”\n“Alexa, ask Life Dua to play Mufti Menk evening dua”\n\nPause and resume audio (resume continues where you stopped)\n\nThis skill is a great fit for routines. You can add it to your daily Alexa schedule, for example:\n“Every day at 7am, play morning dua”\n\nLearn more or request new features on the landing page:\n👉 https://alateefah.github.io/life-dua-skill/",
+          "smallIconUri": "file://assets/images/en-AU_smallIconUri.png",
+          "largeIconUri": "file://assets/images/en-AU_largeIconUri.png"
+        },
+        "en-GB": {
+          "summary": "Daily muslim duas",
+          "examplePhrases": [
+            "Alexa, open life dua",
+            "Alexa, ask life dua to play morning dua",
+            "Alexa, ask life dua to play evening dua"
+          ],
+          "keywords": [
+            "Muslim",
+            "daily",
+            "prayers"
+          ],
+          "name": "Life Dua",
+          "description": "Life Dua is a simple, voice-activated Alexa skill that helps you listen to beautifully recited Duas. Whether you’re starting your day or winding down in the evening, Life Dua makes it easy to stay spiritually connected with just a voice command.\n\nYou can:\n\nLaunch the skill directly by saying:\n“Alexa, open Life Dua”\n\nAsk for a specific recitation:\n“Alexa, ask Life Dua to play morning dua”\n“Alexa, ask Life Dua to play evening dua”\n“Alexa, ask Life Dua to play suratul duha”\n“Alexa, ask Life Dua to play nasfat audio”\n“Alexa, ask Life Dua to play Mufti Menk morning dua”\n“Alexa, ask Life Dua to play Mufti Menk evening dua”\n\nPause and resume audio (resume continues where you stopped)\n\nThis skill is a great fit for routines. You can add it to your daily Alexa schedule, for example:\n“Every day at 7am, play morning dua”\n\nLearn more or request new features on the landing page:\n👉 https://alateefah.github.io/life-dua-skill/",
+          "smallIconUri": "file://assets/images/en-GB_smallIconUri.png",
+          "largeIconUri": "file://assets/images/en-GB_largeIconUri.png"
+        }
+      },
+      "automaticDistribution": {
+        "isActive": false
+      },
+      "isAvailableWorldwide": true,
+      "testingInstructions": "{\"ask_dist_username\":\"\",\"ask_dist_password\":\"\",\"ask_dist_testing_instructions\":\"Alexa, ask life dua to play morning dua, \\nAlexa, ask life dua to play evening dua\"}",
+      "category": "EDUCATION_AND_REFERENCE",
+      "distributionMode": "PUBLIC",
+      "automaticClonedLocale": {
+        "locales": [
+          {
+            "source": "en-US"
+          }
+        ]
+      },
+      "distributionCountries": []
+    },
+    "apis": {
+      "custom": {
+        "endpoint": {
+          "uri": "arn:aws:lambda:us-east-1:{{AWS_ACCOUNT_ID}}:function:life-dua-skill:live"
+        },
+        "interfaces": [
+          {
+            "type": "AUDIO_PLAYER"
+          }
+        ],
+        "locales": {}
+      }
+    },
+    "manifestVersion": "1.0",
+    "permissions": [],
+    "privacyAndCompliance": {
+      "allowsPurchases": false,
+      "locales": {
+        "en-US": {},
+        "en-CA": {},
+        "en-IN": {},
+        "en-AU": {},
+        "en-GB": {}
+      },
+      "containsAds": false,
+      "isExportCompliant": true,
+      "isChildDirected": false,
+      "shoppingKit": {
+        "isShoppingActionsEnabled": false,
+        "isAmazonAssociatesOnAlexaEnabled": false
+      },
+      "usesPersonalInfo": false
+    }
+  }
+}

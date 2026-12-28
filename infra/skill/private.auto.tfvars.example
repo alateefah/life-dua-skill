@@ -1,0 +1,2 @@
+# Copy to private.auto.tfvars (gitignored) and fill in. If it is missing, Terraform asks.
+budget_email = "you@example.com"
