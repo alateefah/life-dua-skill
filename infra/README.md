@@ -97,10 +97,8 @@ Roll back to a real version later instead.
    before certifying. There is one endpoint (`us-east-1`) for every country; the old Amazon-hosted
    regional endpoints are gone on purpose, since this skill is tiny and the 8 s timeout is generous.
 
-   **Untested caveat:** the listing's icons are `file://` paths that only a full skill-package import
-   uploads, so `update-skill-manifest` may reject the manifest. If it does, the voice-model pushes still
-   work (run them alone), and the listing is done by hand: Distribution tab for the descriptions, Build →
-   Interfaces for the Audio Player toggle (APL/datastore off).
+   The listing's icons are `file://` paths that smapi cannot upload, so `push-metadata` copies the icon
+   urls the skill already has (it fails clearly if a locale has none). Icons are never changed this way.
 
    If the CLI misbehaves, paste instead: Build → JSON Editor for each locale (copy from
    `build/skill-package/interactionModels/custom/`), and the manifest from `build/skill-package/skill.json`.
