@@ -1,5 +1,6 @@
 import { CustomSkillBuilder, SkillBuilders } from 'ask-sdk-core';
 import { SKILL_ID } from './config';
+import { requestLogInterceptor } from './logging/request-log';
 import { audioPlayerEventsHandler } from './handlers/audio-player-events.handler';
 import { catchAllHandler } from './handlers/catch-all.handler';
 import { errorHandler } from './handlers/error.handler';
@@ -40,6 +41,7 @@ export function createSkillBuilder(): CustomSkillBuilder {
       sessionEndedHandler,
       catchAllHandler, // must stay last
     )
+    .addRequestInterceptors(requestLogInterceptor)
     .addErrorHandlers(errorHandler)
     .withSkillId(SKILL_ID);
 }
