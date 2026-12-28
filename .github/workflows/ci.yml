@@ -19,3 +19,11 @@ jobs:
       - run: yarn install --frozen-lockfile
       - run: yarn typecheck
       - run: yarn test
+
+  infra:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash infra/scripts/check.sh
+        env:
+          GITHUB_TOKEN: ${{ github.token }} # avoids GitHub rate limits when tflint fetches its ruleset

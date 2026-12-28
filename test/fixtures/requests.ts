@@ -1,10 +1,16 @@
 import { RequestEnvelope, ResponseEnvelope } from 'ask-sdk-model';
+import { SKILL_ID } from '../../src/config';
 import { AudioPlayerState } from '../../src/domain/resume-target.types';
 import { createSkillBuilder } from '../../src/skill';
 
 const base = (
   request: object,
-  opts: { session?: boolean; newSession?: boolean; audioPlayer?: AudioPlayerState } = {},
+  opts: {
+    session?: boolean;
+    newSession?: boolean;
+    audioPlayer?: AudioPlayerState;
+    applicationId?: string;
+  } = {},
 ) =>
   ({
     version: '1.0',
@@ -14,13 +20,13 @@ const base = (
           session: {
             new: opts.newSession ?? true,
             sessionId: 'amzn1.echo-api.session.test',
-            application: { applicationId: 'amzn1.ask.skill.test' },
+            application: { applicationId: opts.applicationId ?? SKILL_ID },
             user: { userId: 'amzn1.ask.account.test' },
           },
         }),
     context: {
       System: {
-        application: { applicationId: 'amzn1.ask.skill.test' },
+        application: { applicationId: opts.applicationId ?? SKILL_ID },
         user: { userId: 'amzn1.ask.account.test' },
         device: { deviceId: 'device', supportedInterfaces: { AudioPlayer: {} } },
         apiEndpoint: 'https://api.amazonalexa.com',
@@ -30,7 +36,8 @@ const base = (
     request: { requestId: 'req', timestamp: '2026-12-28T00:00:00Z', locale: 'en-US', ...request },
   }) as unknown as RequestEnvelope;
 
-export const launch = (): RequestEnvelope => base({ type: 'LaunchRequest' });
+export const launch = (opts: { applicationId?: string } = {}): RequestEnvelope =>
+  base({ type: 'LaunchRequest' }, opts);
 
 export const intent = (
   name: string,

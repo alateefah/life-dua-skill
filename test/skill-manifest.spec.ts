@@ -22,9 +22,18 @@ describe('skill.json', () => {
     },
   );
 
-  it('endpoint unchanged', () => {
-    expect(manifest.apis.custom.endpoint.uri).toMatch(
-      /:function:e4bf4c6d-4ed4-4bd4-a4f1-a8385c24ea2f:Release_0$/,
+  it('endpoint is the live alias placeholder', () => {
+    expect(manifest.apis.custom.endpoint.uri).toBe(
+      'arn:aws:lambda:us-east-1:{{AWS_ACCOUNT_ID}}:function:life-dua-skill:live',
     );
+  });
+
+  it('no regional endpoints', () => {
+    expect(manifest.apis.custom.regions).toBeUndefined();
+  });
+
+  it('committed manifest contains no 12-digit account id', () => {
+    const raw = readFileSync(join(__dirname, '..', 'skill-package', 'skill.json'), 'utf8');
+    expect(raw).not.toMatch(/\d{12}/);
   });
 });

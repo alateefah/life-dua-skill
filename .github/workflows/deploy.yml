@@ -1,0 +1,127 @@
+name: Deploy
+
+# Push to main deploys the skill's Lambda. Run manually with a version number to roll back.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Lambda version number to roll back to (leave empty to do nothing special)
+        required: false
+        type: string
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: life-dua-deploy
+  cancel-in-progress: false
+
+env:
+  FUNCTION: life-dua-skill
+
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: yarn
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      # ---- Deploy: build, check, upload, smoke-test, then move the alias ----
+      - name: Install
+        if: ${{ inputs.version == '' }}
+        run: yarn install --frozen-lockfile
+      - name: Typecheck
+        if: ${{ inputs.version == '' }}
+        run: yarn typecheck
+      - name: Test
+        if: ${{ inputs.version == '' }}
+        run: yarn test
+      - name: Check every recording is reachable
+        if: ${{ inputs.version == '' }}
+        run: yarn check-audio
+      - name: Build
+        if: ${{ inputs.version == '' }}
+        run: |
+          yarn build
+          (cd build/lambda && zip -q -r ../../lambda.zip .)
+      - name: Upload code
+        if: ${{ inputs.version == '' }}
+        run: |
+          SHA=$(aws lambda update-function-code --function-name "$FUNCTION" \
+            --zip-file fileb://lambda.zip --query CodeSha256 --output text)
+          echo "SHA=$SHA" >> "$GITHUB_ENV"
+          aws lambda wait function-updated --function-name "$FUNCTION"
+      - name: Publish a version of exactly that code
+        if: ${{ inputs.version == '' }}
+        run: |
+          NEW=$(aws lambda publish-version --function-name "$FUNCTION" \
+            --code-sha256 "$SHA" --query Version --output text)
+          echo "NEW=$NEW" >> "$GITHUB_ENV"
+          echo "published version $NEW"
+          aws lambda wait function-active-v2 --function-name "$FUNCTION" --qualifier "$NEW"
+      - name: Smoke test launch (new version)
+        if: ${{ inputs.version == '' }}
+        run: |
+          aws lambda invoke --function-name "$FUNCTION" --qualifier "$NEW" \
+            --cli-binary-format raw-in-base64-out \
+            --payload file://test/fixtures/smoke/launch.json out-launch.json > /dev/null
+          node scripts/smoke-check.mjs launch out-launch.json
+      - name: Smoke test play (new version)
+        if: ${{ inputs.version == '' }}
+        run: |
+          aws lambda invoke --function-name "$FUNCTION" --qualifier "$NEW" \
+            --cli-binary-format raw-in-base64-out \
+            --payload file://test/fixtures/smoke/play-morning-dua.json out-play.json > /dev/null
+          node scripts/smoke-check.mjs play out-play.json
+      - name: Move the live alias to the new version
+        if: ${{ inputs.version == '' }}
+        run: |
+          OLD=$(aws lambda get-alias --function-name "$FUNCTION" --name live \
+            --query FunctionVersion --output text)
+          aws lambda update-alias --function-name "$FUNCTION" --name live \
+            --function-version "$NEW" > /dev/null
+          echo "live: version $OLD -> $NEW"
+
+      # ---- Rollback: only a numbered version, smoke-tested before it goes live ----
+      - name: Check the version is a plain number
+        if: ${{ inputs.version != '' }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          if ! [[ "$VERSION" =~ ^[1-9][0-9]*$ ]]; then
+            echo "version must be a whole number such as 2 (never \$LATEST)"
+            exit 1
+          fi
+          aws lambda get-function --function-name "$FUNCTION" --qualifier "$VERSION" > /dev/null
+      - name: Smoke test the rollback version (valid Alexa responses)
+        if: ${{ inputs.version != '' }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          for f in launch play-morning-dua; do
+            aws lambda invoke --function-name "$FUNCTION" --qualifier "$VERSION" \
+              --cli-binary-format raw-in-base64-out \
+              --payload "file://test/fixtures/smoke/$f.json" "out-$f.json" > /dev/null
+            node scripts/smoke-check.mjs valid "out-$f.json"
+          done
+      - name: Move the live alias to the rollback version
+        if: ${{ inputs.version != '' }}
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          OLD=$(aws lambda get-alias --function-name "$FUNCTION" --name live \
+            --query FunctionVersion --output text)
+          aws lambda update-alias --function-name "$FUNCTION" --name live \
+            --function-version "$VERSION" > /dev/null
+          echo "live: version $OLD -> $VERSION"
