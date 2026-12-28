@@ -1,154 +1,142 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Life Dua – Alexa Skill</title>
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      line-height: 1.6;
-      margin: 0;
-      padding: 0 1rem;
-      max-width: 700px;
-      margin: auto;
-      background-color: #fdfdfd;
-    }
-    h1, h2 {
-      color: #065f46;
-    }
-    code {
-      background: #f3f3f3;
-      padding: 0.2em 0.4em;
-      border-radius: 4px;
-      font-family: monospace;
-    }
-    ul, ol {
-      padding-left: 1.2rem;
-    }
-    section {
-      margin-bottom: 2.5rem;
-    }
-    footer {
-      font-size: 0.9rem;
-      color: #666;
-      border-top: 1px solid #ccc;
-      padding-top: 1rem;
-      margin-top: 2rem;
-    }
-    a {
-      color: #0d9488;
-      text-decoration: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Life Dua, an Alexa skill for daily duas</title>
+<meta name="description" content="Life Dua is an Alexa skill that plays morning and evening duas by Omar Hisham and Mufti Menk, and can be set as a daily routine.">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Hallmark · shape: single column, ruled lists · genre: editorial · theme: custom · job: listen · idea: "Ask Alexa for morning and evening duas and set them as routines." · vibe: "calm, classy, ivory and deep green"
+ * paper: oklch(97.5% 0.008 85) · accent: oklch(38% 0.07 165) · display: Newsreader · body: Hanken Grotesk · hero: headline, one sentence, one action on plain paper · nav: wordmark left, two links right · footer: copyright and version, one line · imagery: none · signature: the six spoken commands set as a ruled list
+ * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: V, kept deliberately plain; no imagery because the page is instructions */
+:root {
+  --color-paper: oklch(97.5% 0.008 85); --color-paper-2: oklch(94.5% 0.01 85);
+  --color-ink: oklch(24% 0.02 160); --color-muted: oklch(48% 0.015 150);
+  --color-rule: oklch(88% 0.01 120);
+  --color-accent: oklch(38% 0.07 165); --color-accent-ink: oklch(97.5% 0.008 85); --color-focus: oklch(45% 0.12 165);
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --measure: 44rem;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; margin: 0; }
+body { font-family: var(--font-body); background: var(--color-paper); color: var(--color-ink); font-size: 1.0625rem; line-height: 1.7; }
+h1, h2, h3, p, ol, ul, dl, dd { margin: 0; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.015em; line-height: 1.1; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+a { color: inherit; }
+::selection { background: var(--color-accent); color: var(--color-accent-ink); }
+html { scrollbar-color: var(--color-rule) var(--color-paper); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 4px; }
+.wrap { max-width: var(--measure); margin: 0 auto; padding: 0 1.5rem; }
+
+nav { display: flex; justify-content: space-between; align-items: baseline; padding: 2rem 0; }
+.mark { font-family: var(--font-display); font-size: 1.35rem; text-decoration: none; }
+nav a.link { font-size: 0.95rem; color: var(--color-muted); text-decoration: none; margin-left: 1.75rem; }
+nav a.link:hover { color: var(--color-ink); text-decoration: underline; text-underline-offset: 5px; }
+
+.hero { padding: 6rem 0 7rem; }
+.hero h1 { font-size: clamp(3rem, 8vw, 5.2rem); }
+.hero p { margin-top: 1.5rem; font-size: 1.25rem; color: var(--color-muted); max-width: 28ch; }
+.btn { display: inline-block; transition: opacity 160ms ease-out, transform 160ms ease-out; margin-top: 2.25rem; padding: 0.85rem 1.6rem; border-radius: 999px; background: var(--color-accent); color: var(--color-accent-ink); font-weight: 500; font-size: 1rem; text-decoration: none; }
+.btn:hover { opacity: 0.88; }
+.btn:active { transform: translateY(1px); }
+.btn.quiet { background: transparent; color: var(--color-ink); border: 1px solid var(--color-rule); }
+.btn.quiet:hover { border-color: var(--color-muted); opacity: 1; }
+
+section { padding: 4.5rem 0; border-top: 1px solid var(--color-rule); }
+section h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+section .sub { margin-top: 0.75rem; color: var(--color-muted); max-width: 34rem; }
+.list { margin-top: 2.5rem; padding: 0; list-style: none; }
+.list li { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1.5rem; padding: 1.1rem 0; border-top: 1px solid var(--color-rule); }
+.list li:last-child { border-bottom: 1px solid var(--color-rule); }
+.list .name { font-family: var(--font-display); font-size: 1.3rem; line-height: 1.3; }
+.list .name small { display: block; font-family: var(--font-body); font-size: 0.9rem; color: var(--color-muted); }
+.list .cmd { color: var(--color-ink); }
+
+ol.steps { margin-top: 2.5rem; padding: 0; list-style: none; counter-reset: s; }
+ol.steps li { counter-increment: s; display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 1rem 0; border-top: 1px solid var(--color-rule); }
+ol.steps li:last-child { border-bottom: 1px solid var(--color-rule); }
+ol.steps li::before { content: counter(s); font-family: var(--font-display); font-size: 1.4rem; color: var(--color-accent); line-height: 1.4; }
+.note { margin-top: 1.75rem; color: var(--color-muted); }
+
+footer { padding: 3rem 0 4rem; border-top: 1px solid var(--color-rule); color: var(--color-muted); font-size: 0.95rem; }
+footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+@media (max-width: 600px) {
+  .hero { padding: 3.5rem 0 4.5rem; }
+  .list li { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; }
+  section { padding: 3.5rem 0; }
+  nav a.link { margin-left: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
 </head>
 <body>
 
-  <header>
-    <h1>Life Dua – Alexa Skill</h1>
-    <p><strong>Life Dua</strong> is a simple Alexa skill that plays <strong>Morning</strong> and <strong>Evening Duas</strong> by Omar Hisham and Mufti Menk. It uses high-quality audio and can be added to your daily Alexa routines.</p>
+<div class="wrap">
+  <nav>
+    <a class="mark" href="#">Life Dua</a>
+    <div><a class="link" href="#say">What to say</a><a class="link" href="#routine">Routines</a></div>
+  </nav>
+  <header class="hero">
+    <h1>Begin your day with dua.</h1>
+    <p>Ask Alexa for morning and evening duas, and set them as routines.</p>
+    <a class="btn" href="#routine">Set up a routine</a>
   </header>
-  
-  <section>
-    <h2>▶️ How to Use Life Dua</h2>
-    <h3>1. Enable the Skill</h3>
-    <ul>
-      <li>Open the <strong>Amazon Alexa app</strong> 
-      <li>Search for <strong>Life Dua</strong> in the Skills & Games section</li>
-      <li>Tap <strong>Enable</strong></li>
-    </ul>
+</div>
 
-    <h3>2. Use Voice Commands</h3>
-    <ul>
-      <li><code>Alexa, open Life Dua</code></li>
-      <li><code>Alexa, ask Life Dua to play morning dua</code></li>
-      <li><code>Alexa, ask Life Dua to play evening dua</code></li>
-      <li><code>Alexa, ask Life Dua to play Mufti Menk morning dua</code></li>
-      <li><code>Alexa, ask Life Dua to play Mufti Menk evening dua</code></li>
-      <li><code>Alexa, ask Life Dua to play suratul duha</code></li>
-      <li><code>Alexa, ask Life Dua to play nasfat prayer</code></li>
-      <li><code>Alexa, pause</code> or <code>Alexa, stop</code></li>
-      <li><code>Alexa, resume</code> (continues where you stopped)</li>
-    </ul>
-
-    <h3>3. Set Up Routines (Daily Reminders)</h3>
-    <p>You can schedule any audio as part of your routine.</p>
-    <ol>
-      <li>Open the <strong>Alexa app</strong></li>
-      <li>Tap <strong>More → Routines</strong></li>
-      <li>Tap the <strong>+</strong> icon to create a new routine</li>
-      <li>Name it (e.g., <strong>Morning Dua</strong>)</li>
-      <li>Tap <strong>“When this happens” → Schedule → At Time</strong></li>
-      <li>Select <strong>7:00 AM</strong> and the days you want</li>
-      <li>Tap <strong>“Add action” → Custom</strong> and enter any of the prompts. e.g: <code>Alexa, ask Life Dua to play suratul duha</code></li>
-      <li>Select your preferred Alexa device</li>
-      <li>Tap <strong>Save</strong></li>
+<section>
+  <div class="wrap">
+    <h2>Turn it on once.</h2>
+    <ol class="steps">
+      <li>Open the Alexa app.</li>
+      <li>Search for Life Dua in Skills &amp; Games.</li>
+      <li>Tap Enable.</li>
     </ol>
+  </div>
+</section>
 
-    <h3>4. Set Up a Routine (Daily / Weekly Playback)</h3>
-    <p>You can schedule Life Dua audio automatically using Alexa Routines.</p>
-
-    <h4>Example 1: Morning Dua (Daily at 7:00 AM)</h4>
-    <ol>
-      <li>Open the <strong>Alexa app</strong></li>
-      <li>Tap <strong>More → Routines</strong></li>
-      <li>Tap the <strong>+</strong> icon to create a new routine</li>
-      <li>Name it (e.g., <strong>Morning Dua</strong>)</li>
-      <li>Tap <strong>“When this happens” → Schedule → At Time</strong></li>
-      <li>Select <strong>7:00 AM</strong> and choose <strong>Every day</strong></li>
-      <li>Tap <strong>“Add action” → Custom</strong> and enter:</li>
-      <li><code>Alexa, ask Life Dua to play morning dua</code></li>
-      <li>Select your preferred Alexa device</li>
-      <li>Tap <strong>Save</strong></li>
-    </ol>
-
-    <h4>Example 2: Nasfat Prayer Book (Every Sunday at 9:00 AM)</h4>
-    <ol>
-      <li>Open the <strong>Alexa app</strong></li>
-      <li>Tap <strong>More → Routines</strong></li>
-      <li>Tap the <strong>+</strong> icon to create a new routine</li>
-      <li>Name it (e.g., <strong>Nasfat Prayers Sunday</strong>)</li>
-      <li>Tap <strong>“When this happens” → Schedule → At Time</strong></li>
-      <li>Select <strong>9:00 AM</strong> and choose <strong>Every Sunday</strong></li>
-      <li>Tap <strong>“Add action” → Custom</strong> and enter:</li>
-      <li><code>Alexa, ask Life Dua to play nasfat prayer</code></li>
-      <li>Select your preferred Alexa device</li>
-      <li>Tap <strong>Save</strong></li>
-    </ol>
-
-  </section>
-
-
- <section>
-    <h2>🛠️ Roadmap</h2>
-    <ul>
-      <li>✅ Morning dua playback</li>
-      <li>✅ Evening dua playback</li>
-      <li>✅ Suratul Ad-Duha playback</li>
-      <li>✅ Nasfat Prayer Book playback</li>
-      <li>✅ Mufti Menk morning and evening duas</li>
-      <li>✅ Resume continues where you stopped</li>
-      <li>⏳ Add more duas & short surahs</li>
+<section id="say">
+  <div class="wrap">
+    <h2>What to say.</h2>
+    <p class="sub">Say the skill’s name each time, so Alexa knows where to look.</p>
+    <ul class="list">
+      <li><div class="name">Morning dua<small>Omar Hisham</small></div><div class="cmd">Alexa, ask Life Dua to play morning dua</div></li>
+      <li><div class="name">Morning dua<small>Mufti Menk</small></div><div class="cmd">Alexa, ask Life Dua to play Mufti Menk morning dua</div></li>
+      <li><div class="name">Evening dua<small>Omar Hisham</small></div><div class="cmd">Alexa, ask Life Dua to play evening dua</div></li>
+      <li><div class="name">Evening dua<small>Mufti Menk</small></div><div class="cmd">Alexa, ask Life Dua to play Mufti Menk evening dua</div></li>
+      <li><div class="name">Suratul Duha</div><div class="cmd">Alexa, ask Life Dua to play suratul duha</div></li>
+      <li><div class="name">Nasfat prayer</div><div class="cmd">Alexa, ask Life Dua to play nasfat prayer</div></li>
     </ul>
-  </section>
+    <p class="note">Say “Alexa, pause” or “Alexa, stop” at any time. Say “Alexa, resume” and it continues where you stopped.</p>
+  </div>
+</section>
 
-  <section>
-    <h2>📦 Version</h2>
-    <p>Current version: <strong>v1.0</strong></p>
-    <p>Last updated: <strong>Jan 2026</strong></p>
-  </section>
+<section id="routine">
+  <div class="wrap">
+    <h2>Make it a routine.</h2>
+    <p class="sub">A routine plays your dua at the same time each day, or each week. For example, Morning Dua every day at 7:00 AM, or Nasfat prayer on Sundays at 9:00 AM.</p>
+    <ol class="steps">
+      <li><span>In the Alexa app, tap <b>More</b>, then <b>Routines</b>.</span></li>
+      <li><span>Tap <b>+</b> and name it, like Morning Dua.</span></li>
+      <li><span>Under <b>When this happens</b>, choose <b>Schedule</b>, then a time and days.</span></li>
+      <li><span>Tap <b>Add action</b>, then <b>Custom</b>, and type any command from above.</span></li>
+      <li><span>Pick your Alexa device and tap <b>Save</b>.</span></li>
+    </ol>
+  </div>
+</section>
 
-  <section>
-    <h2>💡 Feature Requests</h2>
-    <p>Have an idea or improvement?</p>
-    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScqeUCct-lv9x3ERXI6-wPZ-t0L5O00inlDS5BDsMYw2JMC_Q/viewform?embedded=true" width="640" height="586" frameborder="0" marginheight="0" marginwidth="0">Loading…</iframe>
-  </section>
+<section>
+  <div class="wrap">
+    <h2>Want another dua?</h2>
+    <p class="sub">More duas and short surahs are coming. Tell us which you would like.</p>
+    <a class="btn quiet" href="https://docs.google.com/forms/d/e/1FAIpQLScqeUCct-lv9x3ERXI6-wPZ-t0L5O00inlDS5BDsMYw2JMC_Q/viewform" rel="noopener">Send an idea</a>
+  </div>
+</section>
 
-  <footer>
-    &copy; 2026 Life Dua by Lateefah.
-  </footer>
+<footer><div class="wrap"><span>&copy; 2026 Life Dua by Lateefah.</span><span>Version 1.0, updated Dec 2026</span></div></footer>
 
 </body>
 </html>
-
